@@ -1,0 +1,25 @@
+# VS Code
+.vscode/
+
+# Arduino / ESP32 build files
+build/
+*.bin
+*.elf
+*.hex
+*.map
+*.eep
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Wokwi
+wokwi.log
+
+# Python cache (if used later)
+__pycache__/
+*.pyc

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Parking Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b0f14;
+            color: #ffffff;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 25px 6%;
+            border-bottom: 1px solid #202832;
+            background: #0f141a;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #00e676;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #00e676;
+            font-size: 14px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00e676;
+            border-radius: 50%;
+        }
+
+        /* MAIN */
+
+        main {
+            width: 88%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #8e9aa8;
+            font-size: 16px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: #121820;
+            border: 1px solid #222c36;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .stat-card h3 {
+            color: #8e9aa8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        .available {
+            color: #00e676;
+        }
+
+        .occupied {
+            color: #ff5252;
+        }
+
+        .total {
+            color: #42a5f5;
+        }
+
+        .percentage {
+            color: #ffca28;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            font-size: 23px;
+        }
+
+        .updated {
+            color: #7d8996;
+            font-size: 13px;
+        }
+
+        /* PARKING SLOTS */
+
+        .parking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .slot {
+            background: #121820;
+            border: 1px solid #222c36;
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .slot:hover {
+            transform: translateY(-3px);
+            border-color: #3a4652;
+        }
+
+        .slot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .slot-number {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .badge {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .free-badge {
+            background: rgba(0, 230, 118, 0.12);
+            color: #00e676;
+        }
+
+        .occupied-badge {
+            background: rgba(255, 82, 82, 0.12);
+            color: #ff5252;
+        }
+
+        .parking-space {
+            height: 100px;
+            border: 2px dashed #34404c;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+            color: #66727f;
+        }
+
+        .car {
+            font-size: 45px;
+        }
+
+        .slot-details {
+            display: flex;
+            justify-content: space-between;
+            color: #8e9aa8;
+            font-size: 14px;
+        }
+
+        /* ALERT */
+
+        .alert {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .alert.full {
+            display: block;
+            background: rgba(255, 82, 82, 0.1);
+            border: 1px solid #ff5252;
+            color: #ff5252;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: #65717e;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .parking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="header-content">
+
+        <div class="logo">
+            Smart<span>Parking</span>
+        </div>
+
+        <div class="system-status">
+            <div class="status-dot"></div>
+            System Online
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <div class="welcome">
+
+        <h1>Parking Dashboard</h1>
+
+        <p>
+            Real-time monitoring of parking slot availability
+            using ultrasonic sensors.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>Total Slots</h3>
+
+            <div class="stat-value total">
+                4
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Available</h3>
+
+            <div class="stat-value available"
+                 id="availableCount">
+                4
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Occupied</h3>
+
+            <div class="stat-value occupied"
+                 id="occupiedCount">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Occupancy</h3>
+
+            <div class="stat-value percentage"
+                 id="occupancyPercentage">
+                0%
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PARKING SECTION -->
+
+    <div class="section-title">
+
+        <h2>Parking Slots</h2>
+
+        <div class="updated">
+            Live monitoring
+        </div>
+
+    </div>
+
+
+    <div class="parking-grid">
+
+
+        <!-- SLOT 1 -->
+
+        <div class="slot" id="slot1">
+
+            <div class="slot-header">
+
+                <div class="slot-number">
+                    Slot 01
+                </div>
+
+                <div class="badge free-badge"
+                     id="badge1">
+                    FREE
+                </div>
+
+            </div>
+
+            <div class="parking-space"
+                 id="space1">
+
+                <span class="car"
+                      style="display:none;"
+                      id="car1">
+                    🚗
+                </span>
+
+                <span id="empty1">
+                    Available
+                </span>
+
+            </div>
+
+            <div class="slot-details">
+
+                <span>
+                    Sensor 01
+                </span>
+
+                <span id="distance1">
+                    100 cm
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SLOT 2 -->
+
+        <div class="slot" id="slot2">
+
+            <div class="slot-header">
+
+                <div class="slot-number">
+                    Slot 02
+                </div>
+
+                <div class="badge free-badge"
+                     id="badge2">
+                    FREE
+                </div>
+
+            </div>
+
+            <div class="parking-space"
+                 id="space2">
+
+                <span class="car"
+                      style="display:none;"
+                      id="car2">
+                    🚗
+                </span>
+
+                <span id="empty2">
+                    Available
+                </span>
+
+            </div>
+
+            <div class="slot-details">
+
+                <span>
+                    Sensor 02
+                </span>
+
+                <span id="distance2">
+                    100 cm
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SLOT 3 -->
+
+        <div class="slot" id="slot3">
+
+            <div class="slot-header">
+
+                <div class="slot-number">
+                    Slot 03
+                </div>
+
+                <div class="badge free-badge"
+                     id="badge3">
+                    FREE
+                </div>
+
+            </div>
+
+            <div class="parking-space"
+                 id="space3">
+
+                <span class="car"
+                      style="display:none;"
+                      id="car3">
+                    🚗
+                </span>
+
+                <span id="empty3">
+                    Available
+                </span>
+
+            </div>
+
+            <div class="slot-details">
+
+                <span>
+                    Sensor 03
+                </span>
+
+                <span id="distance3">
+                    100 cm
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SLOT 4 -->
+
+        <div class="slot" id="slot4">
+
+            <div class="slot-header">
+
+                <div class="slot-number">
+                    Slot 04
+                </div>
+
+                <div class="badge free-badge"
+                     id="badge4">
+                    FREE
+                </div>
+
+            </div>
+
+            <div class="parking-space"
+                 id="space4">
+
+                <span class="car"
+                      style="display:none;"
+                      id="car4">
+                    🚗
+                </span>
+
+                <span id="empty4">
+                    Available
+                </span>
+
+            </div>
+
+            <div class="slot-details">
+
+                <span>
+                    Sensor 04
+                </span>
+
+                <span id="distance4">
+                    100 cm
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PARKING FULL ALERT -->
+
+    <div class="alert"
+         id="parkingAlert">
+
+        ⚠ PARKING FULL — NO AVAILABLE SLOTS
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    Smart Parking System using Ultrasonic Sensors
+    <br>
+    ESP32 • HC-SR04 • Embedded Systems
+
+</footer>
+
+
+<script>
+
+    // ------------------------------------
+    // Parking data
+    // ------------------------------------
+
+    let slots = [
+
+        {
+            occupied: false,
+            distance: 100
+        },
+
+        {
+            occupied: false,
+            distance: 100
+        },
+
+        {
+            occupied: false,
+            distance: 100
+        },
+
+        {
+            occupied: false,
+            distance: 100
+        }
+
+    ];
+
+
+    // ------------------------------------
+    // Update Dashboard
+    // ------------------------------------
+
+    function updateDashboard()
+    {
+
+        let occupiedCount = 0;
+
+
+        slots.forEach((slot, index) =>
+        {
+
+            let number = index + 1;
+
+            let badge =
+                document.getElementById(
+                    "badge" + number
+                );
+
+            let car =
+                document.getElementById(
+                    "car" + number
+                );
+
+            let empty =
+                document.getElementById(
+                    "empty" + number
+                );
+
+            let distance =
+                document.getElementById(
+                    "distance" + number
+                );
+
+
+            distance.innerText =
+                slot.distance + " cm";
+
+
+            if (slot.occupied)
+            {
+
+                occupiedCount++;
+
+
+                badge.innerText =
+                    "OCCUPIED";
+
+                badge.className =
+                    "badge occupied-badge";
+
+
+                car.style.display =
+                    "block";
+
+                empty.style.display =
+                    "none";
+
+            }
+
+            else
+            {
+
+                badge.innerText =
+                    "FREE";
+
+                badge.className =
+                    "badge free-badge";
+
+
+                car.style.display =
+                    "none";
+
+                empty.style.display =
+                    "block";
+
+            }
+
+        });
+
+
+        let available =
+            4 - occupiedCount;
+
+
+        let percentage =
+            Math.round(
+                (occupiedCount / 4) * 100
+            );
+
+
+        document.getElementById(
+            "availableCount"
+        ).innerText = available;
+
+
+        document.getElementById(
+            "occupiedCount"
+        ).innerText = occupiedCount;
+
+
+        document.getElementById(
+            "occupancyPercentage"
+        ).innerText =
+            percentage + "%";
+
+
+        let alert =
+            document.getElementById(
+                "parkingAlert"
+            );
+
+
+        if (available === 0)
+        {
+            alert.className =
+                "alert full";
+        }
+        else
+        {
+            alert.className =
+                "alert";
+        }
+
+    }
+
+
+    // ------------------------------------
+    // Initial Dashboard
+    // ------------------------------------
+
+    updateDashboard();
+
+</script>
+
+</body>
+</html>

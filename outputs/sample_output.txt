@@ -1,0 +1,46 @@
+================================
+       SMART PARKING SYSTEM
+================================
+
+Slot 1 | Distance: 100.0 cm | Status: FREE
+Slot 2 | Distance: 100.0 cm | Status: FREE
+Slot 3 | Distance: 100.0 cm | Status: FREE
+Slot 4 | Distance: 100.0 cm | Status: FREE
+
+--------------------------------
+Available Slots: 4 / 4
+STATUS: SPACE AVAILABLE
+BUZZER: OFF
+================================
+
+
+================================
+       SMART PARKING SYSTEM
+================================
+
+Slot 1 | Distance: 10.0 cm | Status: OCCUPIED
+Slot 2 | Distance: 100.0 cm | Status: FREE
+Slot 3 | Distance: 100.0 cm | Status: FREE
+Slot 4 | Distance: 100.0 cm | Status: FREE
+
+--------------------------------
+Available Slots: 3 / 4
+STATUS: SPACE AVAILABLE
+BUZZER: OFF
+================================
+
+
+================================
+       SMART PARKING SYSTEM
+================================
+
+Slot 1 | Distance: 10.0 cm | Status: OCCUPIED
+Slot 2 | Distance: 15.0 cm | Status: OCCUPIED
+Slot 3 | Distance: 20.0 cm | Status: OCCUPIED
+Slot 4 | Distance: 12.0 cm | Status: OCCUPIED
+
+--------------------------------
+Available Slots: 0 / 4
+STATUS: PARKING FULL
+BUZZER: ON
+================================
